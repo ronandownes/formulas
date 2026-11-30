@@ -41,7 +41,7 @@ p{margin:9px 0}
 .guide{background:#eaf0f7;border-left:4px solid var(--blue);padding:10px 14px;border-radius:5px;margin:14px 0}
 .access-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px;margin:16px 0}
 .access-tools label{display:flex;align-items:center;gap:8px;margin:0}
-.access-tools input[type=range]{width:120px;padding:0}
+.size-control{display:flex;align-items:center;gap:7px}.size-control button{min-width:42px;padding:6px 9px}.size-control output{min-width:48px;text-align:center;color:var(--muted)}
 #search{display:block;width:100%;font-size:1.05rem;padding:10px 12px;margin:14px 0 8px}
 #results{min-height:1.5em;color:var(--muted);font-size:.92rem}
 .index{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 24px}
@@ -49,16 +49,16 @@ p{margin:9px 0}
 .index a:hover{background:#dbe7f4}
 .topic{scroll-margin-top:92px}
 .topic>p{color:var(--muted);margin:4px 0 12px}
-article.formula-card{--accent:var(--blue);background:var(--card);border:1px solid var(--rule);border-left:5px solid var(--accent);border-radius:8px;padding:16px 18px;margin:12px 0}
+article.formula-card{--accent:var(--blue);background:var(--card);border:1px solid var(--rule);border-left:5px solid var(--accent);border-radius:10px;padding:24px 24px;margin:22px 0}
 .topic.geometry article{--accent:var(--green)}
 .topic.statistics article{--accent:var(--rose)}
 .card-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .kicker{color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
-.equation{position:relative;text-align:center;font-size:1.18rem;line-height:1.45;overflow-x:auto;padding:12px 48px 12px 12px;margin:10px 0;background:#f0f5fa;border-radius:6px}
-.listen{position:absolute;right:6px;top:6px;font-size:.85rem;padding:4px 7px}
+.equation{display:flex;flex-direction:column;align-items:stretch;gap:14px;text-align:center;font-size:clamp(1rem,1.8vw,1.24rem);line-height:1.5;overflow:visible;padding:0;margin:18px 0;background:transparent;border-radius:0}
+
 .meaning{margin-top:8px}
 .when{color:#3e4a5b}
-details{border-top:1px solid #e3e8ef;padding:8px 0;margin-top:8px}
+details{border-top:1px solid #e3e8ef;padding:10px 0;margin-top:12px}.challenge{border-left-color:#6e55a1!important}.challenge .kicker{color:#6e55a1}.subheading{margin-top:30px}.section-note{max-width:74ch;color:var(--muted)}
 summary{cursor:pointer;font-weight:650}
 .notes{color:#334155}
 .figure-row{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:10px 0}
@@ -73,21 +73,21 @@ footer{color:var(--muted);font-size:.9rem;margin-top:30px;border-top:1px solid v
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 body.more-space{--line:2}
 body.high-contrast{--ink:#000;--muted:#242424;--paper:#fff;--card:#fff;--rule:#555}
-body.high-contrast .equation{background:#fff;border:1px solid #555}
+body.high-contrast .equation-atom{background:#fff;border:1px solid #555}
 body.high-contrast .guide,body.high-contrast .index a{background:#fff;border:1px solid #555}
-@media(max-width:650px){main{padding:20px 12px 48px}header{padding:8px 12px}.card-title{display:block}.kicker{display:block;margin-top:2px}.equation{font-size:1.08rem;padding-right:12px}.listen{position:static;display:block;margin:7px auto 0}.access-tools>*{flex:1 1 auto}}
+@media(max-width:650px){main{padding:20px 12px 48px}header{padding:8px 12px}.card-title{display:block}.kicker{display:block;margin-top:2px}.equation-atom{font-size:1rem;padding:13px 9px}.listen{position:static;display:block;margin:7px auto 0}.access-tools>*{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 @media print{
  body{background:white;color:#000;font-size:11pt}
- header,.access-tools,#search,.index,.listen,#results{display:none!important}
+ header,.access-tools,#search,.index,#results{display:none!important}
  main{max-width:none;padding:0}
  article.formula-card{break-inside:avoid;border:1px solid #777;border-left:3px solid #333;box-shadow:none;margin:8px 0;padding:10px}
- .equation{background:white;border:1px solid #ccc}
+ .equation-atom{background:white;border:1px solid #ccc}
  details:not([open])>*:not(summary){display:block!important}
  a{color:#000;text-decoration:none}
 }
 </style>
-<script defer src="./resource-menu.js?v=20261130-3"></script>
+<script defer src="./resource-menu.js?v=20261130-4"></script>
 </head>
 <body>
 <header>
@@ -99,18 +99,18 @@ body.high-contrast .guide,body.high-contrast .index a{background:#fff;border:1px
 </header>
 <main>
   <h1>Well Connected Formulas</h1>
-  <p class="intro">A growing mathematical reference: formulae, conditions, notation, diagrams, derivations and examples. This is our expanded companion to the official tables.</p>
-  <p class="guide"><strong>Choose the route that helps:</strong> scan a formula, read the plain-language note, study a diagram, or open a worked example or derivation. Search by topic, symbol or key word.</p>
+  <p class="intro">A growing reference of mathematical knowledge atoms: one idea, one clear display, then space to explore.</p>
+  <p class="guide"><strong>One knowledge atom at a time.</strong> Core idea first; examples, diagrams and extensions stay available when useful.</p>
   <div class="access-tools" aria-label="Reading options">
-    <label for="text-size">Text size <input id="text-size" type="range" min="1" max="1.35" step=".05" value="1"><output id="text-size-value">100%</output></label>
+    <div class="size-control" role="group" aria-label="Text size"><span>Text size</span><button id="smaller" type="button" aria-label="Decrease text size">A−</button><button id="larger" type="button" aria-label="Increase text size">A+</button><output id="text-size-value" aria-live="polite">100%</output></div>
     <button id="spacing" type="button" aria-pressed="false">More line spacing</button>
     <button id="contrast" type="button" aria-pressed="false">High contrast</button>
     <button id="expand" type="button" aria-pressed="false">Show all notes</button>
     <button id="print" type="button">Print reference</button>
   </div>
   <label class="sr-only" for="search">Search formulae</label>
-  <input id="search" type="search" placeholder="Find a formula, shape, symbol or topic…" autocomplete="off">
-  <p id="results" aria-live="polite">52 formula entries across seven topics.</p>
+  <input id="search" type="search" placeholder="Find a knowledge atom, symbol or topic…" autocomplete="off">
+  <p id="results" aria-live="polite"></p>
   <nav class="index" aria-label="Topics">
     <a href="#number">Number, indices and logarithms</a>
     <a href="#algebra">Algebra and equations</a>
@@ -124,109 +124,121 @@ body.high-contrast .guide,body.high-contrast .index a{background:#fff;border:1px
 
   <section class="topic" id="number">
     <h2>Number, indices and logarithms</h2>
-    <p>Use these rules when simplifying powers, evaluating logarithms or working with repeated percentage change.</p>
     <article class="formula-card" id="index-laws" data-tags="powers indices exponent laws zero negative fractional">
       <div class="card-title"><h3>Index laws</h3><span class="kicker">Number</span></div>
       <div class="equation">\(a^m a^n=a^{m+n},\quad \frac{a^m}{a^n}=a^{m-n},\quad (a^m)^n=a^{mn}\)</div>
-      <p class="meaning"><strong>In words:</strong> Multiplying powers adds exponents; dividing subtracts them; raising a power to a power multiplies the exponents.</p>
+      <p class="meaning"><strong>Idea:</strong> Multiplying powers adds exponents; dividing subtracts them; raising a power to a power multiplies the exponents.</p>
       <p class="when"><strong>Conditions:</strong> Use non-zero \(a\) for negative exponents or division. Also \(a^0=1\) for \(a\ne0\), \(a^{-n}=1/a^n\), and \(a^{1/n}=\sqrt[n]{a}\) when the real root exists.</p>
       <details><summary>More forms</summary><div class="notes"><p>\(a^{m/n}=\sqrt[n]{a^m}\). For real values with an even \(n\), require \(a\geq0\). Example: \(16^{3/4}=(\sqrt[4]{16})^3=8\).</p></div></details>
     </article>
     <article class="formula-card" id="log-definition" data-tags="log logarithm base power inverse">
       <div class="card-title"><h3>What a logarithm means</h3><span class="kicker">Logarithms</span></div>
       <div class="equation">\(\log_b x=y\quad\Longleftrightarrow\quad b^y=x\)</div>
-      <p class="meaning"><strong>In words:</strong> A logarithm answers: “What power of \(b\) gives \(x\)?”</p>
+      <p class="meaning"><strong>Idea:</strong> A logarithm answers: “What power of \(b\) gives \(x\)?”</p>
       <p class="when"><strong>Conditions:</strong> \(b>0,\ b\ne1,\ x>0\). Common logarithms use base \(10\); natural logarithms use base \(e\).</p>
       <details><summary>Example</summary><div class="notes"><p>\(\log_2 8=3\), because \(2^3=8\). Also \(\log_{10}1000=3\).</p></div></details>
     </article>
     <article class="formula-card" id="log-laws" data-tags="logarithm product quotient power laws">
       <div class="card-title"><h3>Logarithm laws</h3><span class="kicker">Logarithms</span></div>
       <div class="equation">\(\log_b(xy)=\log_bx+\log_by,\quad \log_b\!\left(\frac{x}{y}\right)=\log_bx-\log_by,\quad \log_b(x^k)=k\log_bx\)</div>
-      <p class="meaning"><strong>In words:</strong> Products become sums, quotients become differences, and powers move to the front as multipliers.</p>
+      <p class="meaning"><strong>Idea:</strong> Products become sums, quotients become differences, and powers move to the front as multipliers.</p>
       <p class="when"><strong>Conditions:</strong> \(b>0,\ b\ne1,\ x>0,\ y>0\). These rules do not turn \(\log(x+y)\) into a sum of logarithms.</p>
       <details><summary>Example</summary><div class="notes"><p>\(\log_{10}(100\times1000)=2+3=5\), so the product is \(10^5\).</p></div></details>
     </article>
     <article class="formula-card" id="change-of-base" data-tags="change base logarithm log calculator tables">
       <div class="card-title"><h3>Change of logarithm base</h3><span class="kicker">Logarithms</span></div>
       <div class="equation">\(\log_bx=\frac{\log_ax}{\log_ab}\)</div>
-      <p class="meaning"><strong>In words:</strong> Divide the logarithm of \(x\) by the logarithm of the base, using any convenient common base \(a\).</p>
+      <p class="meaning"><strong>Idea:</strong> Divide the logarithm of \(x\) by the logarithm of the base, using any convenient common base \(a\).</p>
       <p class="when"><strong>Conditions:</strong> \(a,b>0\), \(a\ne1\), \(b\ne1\), and \(x>0\).</p>
       <details><summary>Example</summary><div class="notes"><p>\(\log_2 10=\frac{\log_{10}10}{\log_{10}2}\approx3.322\).</p><p>For hand work, the original <a href="../ft/">official tables (FT)</a> remain available separately.</p></div></details>
     </article>
     <article class="formula-card" id="compound-change" data-tags="growth decay percentage compound repeated multiplier">
       <div class="card-title"><h3>Repeated percentage growth or decay</h3><span class="kicker">Number</span></div>
       <div class="equation">\(A=P(1+r)^n\quad\text{or}\quad A=P(1-r)^n\)</div>
-      <p class="meaning"><strong>In words:</strong> Multiply the starting amount \(P\) by the same growth or decay factor once per period.</p>
+      <p class="meaning"><strong>Idea:</strong> Multiply the starting amount \(P\) by the same growth or decay factor once per period.</p>
       <p class="when"><strong>Conditions:</strong> \(r\) is the rate per period as a decimal, \(n\) is the number of periods, and the rate is constant.</p>
       <details><summary>Example</summary><div class="notes"><p>€200 increasing by 5% for 3 periods becomes \(200(1.05)^3\).</p></div></details>
     </article>
+
+    <h3 class="subheading">Go further: from skip-counting to cosmic scale</h3>
+    <article class="formula-card challenge" id="skip-counting" data-tags="skip counting equal jumps multiples sequence core">
+      <div class="card-title"><h3>Skip-counting is equal jumps</h3><span class="kicker">Core atom</span></div>
+      <div class="equation">\(T_n=nd\)</div>
+      <p class="meaning"><strong>Idea:</strong> Start at zero and add the same jump \(d\) each time.</p>
+      <figure class="diagram"><svg viewBox="0 0 220 78" role="img" aria-label="Number line showing equal jumps from zero to d, two d and three d"><defs><marker id="arrow-skip" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#27804e"/></marker></defs><line x1="20" y1="42" x2="200" y2="42" stroke="#334155" stroke-width="2"/><path d="M25 30 Q48 5 70 30 M74 30 Q97 5 120 30 M124 30 Q147 5 170 30" fill="none" stroke="#27804e" stroke-width="2" marker-end="url(#arrow-skip)"/><circle cx="25" cy="42" r="4" fill="#334155"/><circle cx="75" cy="42" r="4" fill="#334155"/><circle cx="125" cy="42" r="4" fill="#334155"/><circle cx="175" cy="42" r="4" fill="#334155"/><text x="20" y="66" font-size="12">0</text><text x="68" y="66" font-size="12">d</text><text x="115" y="66" font-size="12">2d</text><text x="164" y="66" font-size="12">3d</text></svg><figcaption>Each jump has the same size.</figcaption></figure>
+      <details><summary>Connect and extend</summary><div class="notes"><p>Count by \(4\): \(0,4,8,12,\ldots\). Begin at a different value and the rule becomes an arithmetic sequence: <a href="#arithmetic-general-term">general term</a>.</p><p><strong>Challenge:</strong> Find \(T_{25}\) when the jump is \(7\).</p></div></details>
+    </article>
+    <article class="formula-card challenge" id="googol" data-tags="googol very large number powers ten stretch"><div class="card-title"><h3>A googol</h3><span class="kicker">Stretch</span></div><div class="equation">\(\text{googol}=10^{100}\)</div><p class="meaning"><strong>Idea:</strong> A one followed by one hundred zeroes.</p><details><summary>Write it in expanded form</summary><div class="notes"><div class="equation">\(10^{100}=\underbrace{10\times10\times\cdots\times10}_{100\text{ factors}}\)</div><p>Connect this to the <a href="#index-laws">index laws</a>.</p></div></details></article>
+    <article class="formula-card challenge" id="googolplex" data-tags="googolplex powers ten exponent stretch"><div class="card-title"><h3>A googolplex</h3><span class="kicker">Stretch</span></div><div class="equation">\(\text{googolplex}=10^{10^{100}}\)</div><p class="meaning"><strong>Idea:</strong> Ten raised to the power of a googol.</p><details><summary>How many digits?</summary><div class="notes"><p>A googolplex is a one followed by \(10^{100}\) zeroes. The number of digits is \(10^{100}+1\).</p></div></details></article>
+    <article class="formula-card challenge" id="googol-to-googol" data-tags="googol power googol exponent challenge"><div class="card-title"><h3>A googol raised to a googol</h3><span class="kicker">Challenge</span></div><div class="equation">\(\text{googol}^{\text{googol}}=10^{10^{102}}\)</div><p class="meaning"><strong>Idea:</strong> Larger than a googolplex; its exponent is a googol multiplied by one hundred.</p><details><summary>Follow the exponent</summary><div class="notes"><div class="equation">\((10^{100})^{10^{100}}=10^{100\cdot10^{100}}\)</div><div class="equation">\(100\cdot10^{100}=10^{102}\)</div><div class="equation">\(10^{100\cdot10^{100}}=10^{10^{102}}\)</div></div></details></article>
+    <article class="formula-card challenge" id="light-year" data-tags="light year distance speed of light astronomical units"><div class="card-title"><h3>A light-year</h3><span class="kicker">Connection</span></div><div class="equation">\(1\,\mathrm{ly}=c\times31\,557\,600\,\mathrm{s}\approx9.46\times10^{15}\,\mathrm{m}\)</div><p class="meaning"><strong>Idea:</strong> A light-year is a distance: how far light travels in one Julian year.</p><p class="when"><strong>Scale:</strong> \(c=299\,792\,458\,\mathrm{m/s}\); one Julian year is \(365.25\) days.</p><figure class="diagram"><svg viewBox="0 0 230 82" role="img" aria-label="Logarithmic scale comparing one astronomical unit, one light-year and one parsec"><line x1="20" y1="42" x2="208" y2="42" stroke="#334155" stroke-width="2"/><line x1="35" y1="32" x2="35" y2="52" stroke="#27804e" stroke-width="3"/><line x1="156" y1="32" x2="156" y2="52" stroke="#27804e" stroke-width="3"/><line x1="190" y1="32" x2="190" y2="52" stroke="#27804e" stroke-width="3"/><text x="17" y="22" font-size="12">1 AU</text><text x="137" y="22" font-size="12">1 ly</text><text x="174" y="68" font-size="12">1 pc</text><text x="140" y="68" font-size="11">logarithmic scale</text></svg><figcaption>Each step spans a very different distance.</figcaption></figure></article>
+    <article class="formula-card challenge" id="parsec" data-tags="parsec parallax astronomical unit arcsecond distance"><div class="card-title"><h3>A parsec</h3><span class="kicker">Connection</span></div><div class="equation">\(1\,\mathrm{pc}\approx3.26\,\mathrm{ly}\)</div><div class="equation">\(1\,\mathrm{pc}\approx3.086\times10^{16}\,\mathrm{m}\)</div><p class="meaning"><strong>Idea:</strong> A parsec is the distance at which \(1\,\mathrm{AU}\) subtends a parallax angle of one arcsecond.</p><figure class="diagram"><svg viewBox="0 0 190 118" role="img" aria-label="Parallax triangle showing a star, a one astronomical unit baseline and angle of one arcsecond"><circle cx="96" cy="18" r="5" fill="#c13c4b"/><text x="107" y="22" font-size="12">star</text><circle cx="44" cy="93" r="4" fill="#2861a3"/><circle cx="148" cy="93" r="4" fill="#2861a3"/><line x1="96" y1="18" x2="44" y2="93" stroke="#27804e" stroke-width="2"/><line x1="96" y1="18" x2="148" y2="93" stroke="#27804e" stroke-width="2"/><line x1="44" y1="93" x2="148" y2="93" stroke="#334155" stroke-width="2"/><text x="75" y="111" font-size="12">1 AU baseline</text><text x="90" y="39" font-size="11">1″</text><text x="115" y="57" font-size="11">1 pc</text></svg><figcaption>Parallax definition; diagram not to scale.</figcaption></figure><details><summary>Connect to geometry</summary><div class="notes"><p>See <a href="#sine-rule">sine rule</a> and <a href="#pythagoras">Pythagoras' theorem</a>.</p></div></details></article>
   </section>
 
   <section class="topic" id="algebra">
     <h2>Algebra and equations</h2>
-    <p>Identities help expand or factorise; the root formulae solve equations and describe their solutions.</p>
     <article class="formula-card" id="algebra-identities" data-tags="expand factorise identities square difference">
       <div class="card-title"><h3>Useful algebraic identities</h3><span class="kicker">Algebra</span></div>
       <div class="equation">\((a+b)^2=a^2+2ab+b^2,\quad (a-b)^2=a^2-2ab+b^2,\quad a^2-b^2=(a-b)(a+b)\)</div>
-      <p class="meaning"><strong>In words:</strong> Squaring a sum or difference creates a middle term; a difference of squares factors into a difference times a sum.</p>
-      <p class="when"><strong>Use when:</strong> Expanding brackets, spotting perfect squares or factorising a difference of squares.</p>
+      <p class="meaning"><strong>Idea:</strong> Squaring a sum or difference creates a middle term; a difference of squares factors into a difference times a sum.</p>
+      <p class="when"><strong>Use:</strong> Expanding brackets, spotting perfect squares or factorising a difference of squares.</p>
       <details><summary>Two more identities</summary><div class="notes"><p>\(a^3-b^3=(a-b)(a^2+ab+b^2)\) and \(a^3+b^3=(a+b)(a^2-ab+b^2)\).</p></div></details>
     </article>
     <article class="formula-card" id="binomial-theorem" data-tags="binomial expansion coefficients combinations powers">
       <div class="card-title"><h3>Binomial theorem</h3><span class="kicker">Algebra</span></div>
       <div class="equation">\((a+b)^n=\displaystyle\sum_{k=0}^{n}\binom{n}{k}a^{n-k}b^k\)</div>
-      <p class="meaning"><strong>In words:</strong> Each term combines a binomial coefficient with descending powers of \(a\) and ascending powers of \(b\).</p>
+      <p class="meaning"><strong>Idea:</strong> Each term combines a binomial coefficient with descending powers of \(a\) and ascending powers of \(b\).</p>
       <p class="when"><strong>Conditions:</strong> \(n\) is a non-negative integer for this finite expansion.</p>
       <details><summary>Example</summary><div class="notes"><p>\((x+2)^3=x^3+6x^2+12x+8\).</p></div></details>
     </article>
     <article class="formula-card" id="quadratic-formula" data-tags="quadratic equation roots discriminant formula">
       <div class="card-title"><h3>Quadratic formula</h3><span class="kicker">Equations</span></div>
       <div class="equation">\(ax^2+bx+c=0\quad\Longrightarrow\quad x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}\)</div>
-      <p class="meaning"><strong>In words:</strong> For a quadratic equation, use the coefficients \(a,b,c\) in the formula to find its roots.</p>
+      <p class="meaning"><strong>Idea:</strong> For a quadratic equation, use the coefficients \(a,b,c\) in the formula to find its roots.</p>
       <p class="when"><strong>Conditions:</strong> \(a\ne0\). The discriminant \(\Delta=b^2-4ac\) tells how many real roots there are.</p>
       <details><summary>Discriminant and example</summary><div class="notes"><p>\(\Delta>0\): two distinct real roots; \(\Delta=0\): one repeated real root; \(\Delta<0\): no real roots (two complex roots).</p><p>For \(x^2-5x+6=0\), \(\Delta=1\), so \(x=(5\pm1)/2\), giving \(2\) and \(3\).</p></div></details>
     </article>
     <article class="formula-card" id="quadratic-vieta" data-tags="quadratic roots sum product vieta">
       <div class="card-title"><h3>Sum and product of quadratic roots</h3><span class="kicker">Equations</span></div>
       <div class="equation">\(ax^2+bx+c=0,\quad x_1+x_2=-\frac ba,\quad x_1x_2=\frac ca\)</div>
-      <p class="meaning"><strong>In words:</strong> The two roots add to minus the middle coefficient over the leading coefficient; their product is the constant over the leading coefficient.</p>
+      <p class="meaning"><strong>Idea:</strong> The two roots add to minus the middle coefficient over the leading coefficient; their product is the constant over the leading coefficient.</p>
       <p class="when"><strong>Condition:</strong> \(a\ne0\). These relations also help check a factorisation.</p>
     </article>
     <article class="formula-card" id="remainder-factor-theorem" data-tags="polynomial factor theorem remainder theorem">
       <div class="card-title"><h3>Remainder and factor theorems</h3><span class="kicker">Polynomials</span></div>
       <div class="equation">\(f(x)\div(x-r)\ \text{has remainder }f(r);\qquad f(r)=0\Longleftrightarrow(x-r)\text{ is a factor}\)</div>
-      <p class="meaning"><strong>In words:</strong> Substituting \(r\) into a polynomial gives the remainder when dividing by \(x-r\); a zero remainder proves it is a factor.</p>
-      <p class="when"><strong>Use when:</strong> Testing possible roots and factorising higher-degree polynomials.</p>
+      <p class="meaning"><strong>Idea:</strong> Substituting \(r\) into a polynomial gives the remainder when dividing by \(x-r\); a zero remainder proves it is a factor.</p>
+      <p class="when"><strong>Use:</strong> Testing possible roots and factorising higher-degree polynomials.</p>
       <details><summary>Example</summary><div class="notes"><p>For \(f(x)=x^3-6x^2+11x-6\), \(f(1)=0\), so \(x-1\) is a factor.</p></div></details>
     </article>
 
-    <h3 class="subheading">Cubic solutions: four useful routes</h3>
+    <h3 class="subheading">Cubic solutions: four routes</h3>
     <p class="section-note">Start with \(ax^3+bx^2+cx+d=0\), where \(a\ne0\). The four entries below reduce the equation, find roots, count real roots and handle the three-real-root case.</p>
     <article class="formula-card" id="cubic-a" data-tags="cubic A reduce depressed cubic substitution p q">
       <div class="card-title"><h3>A. Reduce to a depressed cubic</h3><span class="kicker">Cubic A</span></div>
       <div class="equation">\(x=y-\frac{b}{3a},\qquad y^3+py+q=0\)</div>
-      <p class="meaning"><strong>In words:</strong> Shift the variable to remove the squared term, leaving a simpler cubic with no \(y^2\) term.</p>
+      <p class="meaning"><strong>Idea:</strong> Shift the variable to remove the squared term, leaving a simpler cubic with no \(y^2\) term.</p>
       <p class="when"><strong>Coefficients:</strong> \(p=\frac{3ac-b^2}{3a^2}\), \(\displaystyle q=\frac{2b^3-9abc+27a^2d}{27a^3}\).</p>
       <details><summary>Why this helps</summary><div class="notes"><p>The substitution \(x=y-b/(3a)\) centres the cubic. It turns root-finding into the standard form \(y^3+py+q=0\).</p></div></details>
     </article>
     <article class="formula-card" id="cubic-b" data-tags="cubic B Cardano radical formula">
       <div class="card-title"><h3>B. Cardano's formula</h3><span class="kicker">Cubic B</span></div>
       <div class="equation">\(\Delta_C=\left(\frac q2\right)^2+\left(\frac p3\right)^3,\quad y=u+v,\quad u^3=-\frac q2+\sqrt{\Delta_C},\quad v^3=-\frac q2-\sqrt{\Delta_C}\)</div>
-      <p class="meaning"><strong>In words:</strong> Solve the two cube-root expressions, add them, then undo the shift to recover \(x\).</p>
+      <p class="meaning"><strong>Idea:</strong> Solve the two cube-root expressions, add them, then undo the shift to recover \(x\).</p>
       <p class="when"><strong>Important:</strong> Choose cube roots consistently so \(uv=-p/3\). When \(\Delta_C&lt;0\), real roots can require complex intermediate values.</p>
       <details><summary>Recover the original variable</summary><div class="notes"><p>\(x=u+v-\frac{b}{3a}\). This gives one root; polynomial division can find the remaining factor. Complex cube roots have multiple branches, so the consistency condition matters.</p></div></details>
     </article>
     <article class="formula-card" id="cubic-c" data-tags="cubic C discriminant root count real repeated roots">
       <div class="card-title"><h3>C. Cubic discriminant and root count</h3><span class="kicker">Cubic C</span></div>
-      <div class="equation">\(D=b^2c^2-4ac^3-4b^3d-27a^2d^2+18abcd\)</div>
-      <p class="meaning"><strong>In words:</strong> The sign of \(D\) tells whether a real cubic has three distinct real roots, one real root, or a repeated root.</p>
+      <div class="equation">\(\begin{aligned}D={}&b^2c^2-4ac^3\\&-4b^3d-27a^2d^2\\&+18abcd\end{aligned}\)</div>
+      <p class="meaning"><strong>Idea:</strong> The sign of \(D\) tells whether a real cubic has three distinct real roots, one real root, or a repeated root.</p>
       <p class="when"><strong>For real coefficients:</strong> \(D>0\): three distinct real roots; \(D<0\): one real root and a complex-conjugate pair; \(D=0\): at least two roots coincide.</p>
       <details><summary>Link to the depressed cubic</summary><div class="notes"><p>For the \(\Delta_C\) used in Cardano's formula, \(D=-108a^4\Delta_C\). The two discriminant conventions have opposite signs.</p></div></details>
     </article>
     <article class="formula-card" id="cubic-d" data-tags="cubic D trigonometric three real roots cos">
       <div class="card-title"><h3>D. Trigonometric form for three real roots</h3><span class="kicker">Cubic D</span></div>
       <div class="equation">\(x_k=2\sqrt{-\frac p3}\cos\!\left[\frac13\cos^{-1}\!\left(\frac{3q}{2p}\sqrt{-\frac3p}\right)-\frac{2\pi k}{3}\right]-\frac{b}{3a},\quad k=0,1,2\)</div>
-      <p class="meaning"><strong>In words:</strong> When the depressed cubic has three real roots, a cosine expression lists all three without complex intermediate values.</p>
+      <p class="meaning"><strong>Idea:</strong> When the depressed cubic has three real roots, a cosine expression lists all three without complex intermediate values.</p>
       <p class="when"><strong>Conditions:</strong> \(p&lt;0\) and \(\Delta_C&lt;0\) for \(y^3+py+q=0\). The inverse cosine uses radians.</p>
       <details><summary>Notation</summary><div class="notes"><p>Use the \(p\) and \(q\) from Cubic A. The three choices \(k=0,1,2\) give the three real roots.</p></div></details>
     </article>
@@ -234,11 +246,10 @@ body.high-contrast .guide,body.high-contrast .index a{background:#fff;border:1px
 
   <section class="topic" id="sequences">
     <h2>Sequences and series</h2>
-    <p>Here \(T_n\) is the \(n\)th term, \(\Delta T_n=T_{n+1}-T_n\), and \(\Delta^2T_n=\Delta T_{n+1}-\Delta T_n\).</p>
     <article class="formula-card" id="arithmetic-general-term" data-tags="arithmetic sequence linear term zero first term difference">
       <div class="card-title"><h3>General term of an arithmetic sequence</h3><span class="kicker">Sequences</span></div>
       <div class="equation">\(T_n=a+(n-1)d=dn+T_0,\qquad T_0=a-d\)</div>
-      <p class="meaning"><strong>In words:</strong> Start at \(a=T_1\) and add the common difference \(d\) for each step. Extending the rule back one step gives term zero.</p>
+      <p class="meaning"><strong>Idea:</strong> Start at \(a=T_1\) and add the common difference \(d\) for each step. Extending the rule back one step gives term zero.</p>
       <p class="when"><strong>Notation:</strong> \(d=T_{n+1}-T_n\). The original sequence normally starts at \(n=1\); \(T_0\) is a useful extension.</p>
       <details><summary>Example</summary><div class="notes"><p>For \(5,8,11,\ldots\), \(a=5\), \(d=3\), and \(T_0=2\). Thus \(T_n=3n+2\).</p></div></details>
       <p class="ref"><a href="../ft/#page=22">Official FT reference: page 22</a></p>
@@ -246,7 +257,7 @@ body.high-contrast .guide,body.high-contrast .index a{background:#fff;border:1px
     <article class="formula-card" id="arithmetic-series-sum" data-tags="arithmetic series sum n first last">
       <div class="card-title"><h3>Sum of an arithmetic series</h3><span class="kicker">Sequences</span></div>
       <div class="equation">\(S_n=\frac n2(a+T_n)=\frac n2\bigl(2a+(n-1)d\bigr)\)</div>
-      <p class="meaning"><strong>In words:</strong> Multiply the number of terms by the average of the first and last terms.</p>
+      <p class="meaning"><strong>Idea:</strong> Multiply the number of terms by the average of the first and last terms.</p>
       <p class="when"><strong>Conditions:</strong> \(n\geq1\) terms in an arithmetic sequence.</p>
       <details><summary>Example</summary><div class="notes"><p>\(3+7+11+15+19=\frac52(3+19)=55\).</p></div></details>
       <p class="ref"><a href="../ft/#page=22">Official FT reference: page 22</a></p>
@@ -254,20 +265,20 @@ body.high-contrast .guide,body.high-contrast .index a{background:#fff;border:1px
     <article class="formula-card" id="quadratic-sequence" data-tags="quadratic sequence second difference coefficient A B C term one">
       <div class="card-title"><h3>Quadratic sequence from its differences</h3><span class="kicker">Sequences</span></div>
       <div class="equation">\(T_n=An^2+Bn+C,\qquad A=\frac{\Delta^2T}{2},\quad C=T_0,\quad B=T_1-A-C\)</div>
-      <p class="meaning"><strong>In words:</strong> Halve the constant second difference to get \(A\); use term zero to get \(C\); then use term one to find \(B\).</p>
+      <p class="meaning"><strong>Idea:</strong> Halve the constant second difference to get \(A\); use term zero to get \(C\); then use term one to find \(B\).</p>
       <p class="when"><strong>Conditions:</strong> The sequence has constant second differences. If it begins at \(n=1\), \(T_0\) means the value given by extending the quadratic rule back to zero.</p>
       <details><summary>Check with a sequence</summary><div class="notes"><p>For \(2,7,16,29,\ldots\), first differences are \(5,9,13,\ldots\), so the second difference is \(4\) and \(A=2\). Extend to \(T_0=1\), giving \(C=1\); \(T_1=2\), so \(B=2-2-1=-1\). Thus \(T_n=2n^2-n+1\).</p></div></details>
     </article>
     <article class="formula-card" id="cubic-sequence" data-tags="cubic sequence third difference">
       <div class="card-title"><h3>Leading coefficient of a cubic sequence</h3><span class="kicker">Sequences</span></div>
       <div class="equation">\(T_n=An^3+Bn^2+Cn+D,\qquad \Delta^3T=6A,\quad A=\frac{\Delta^3T}{6}\)</div>
-      <p class="meaning"><strong>In words:</strong> A sequence with constant third differences follows a cubic rule; divide that third difference by six to find the coefficient of \(n^3\).</p>
-      <p class="when"><strong>Use when:</strong> The third differences are constant. Find the other coefficients by substituting known terms into the cubic form.</p>
+      <p class="meaning"><strong>Idea:</strong> A sequence with constant third differences follows a cubic rule; divide that third difference by six to find the coefficient of \(n^3\).</p>
+      <p class="when"><strong>Use:</strong> The third differences are constant. Find the other coefficients by substituting known terms into the cubic form.</p>
     </article>
     <article class="formula-card" id="geometric-general-term" data-tags="geometric sequence common ratio nth term">
       <div class="card-title"><h3>General term of a geometric sequence</h3><span class="kicker">Sequences</span></div>
       <div class="equation">\(T_n=ar^{n-1}\)</div>
-      <p class="meaning"><strong>In words:</strong> Start at \(a=T_1\) and multiply by the common ratio \(r\) once for each step after the first.</p>
+      <p class="meaning"><strong>Idea:</strong> Start at \(a=T_1\) and multiply by the common ratio \(r\) once for each step after the first.</p>
       <p class="when"><strong>Notation:</strong> \(r=T_{n+1}/T_n\) when the denominator term is non-zero.</p>
       <details><summary>Example</summary><div class="notes"><p>For \(2,6,18,54,\ldots\), \(a=2\), \(r=3\), so \(T_4=2(3)^3=54\).</p></div></details>
       <p class="ref"><a href="../ft/#page=22">Official FT reference: page 22</a></p>
@@ -275,237 +286,237 @@ body.high-contrast .guide,body.high-contrast .index a{background:#fff;border:1px
     <article class="formula-card" id="geometric-series-sum" data-tags="geometric finite series sum ratio">
       <div class="card-title"><h3>Finite geometric series</h3><span class="kicker">Sequences</span></div>
       <div class="equation">\(S_n=\frac{a(1-r^n)}{1-r}\quad(r\ne1),\qquad S_n=na\quad(r=1)\)</div>
-      <p class="meaning"><strong>In words:</strong> The first \(n\) terms add to this expression; if every term is \(a\), simply multiply \(a\) by \(n\).</p>
+      <p class="meaning"><strong>Idea:</strong> The first \(n\) terms add to this expression; if every term is \(a\), simply multiply \(a\) by \(n\).</p>
       <p class="when"><strong>Notation:</strong> \(a=T_1\), \(r\) is the common ratio, and \(n\) is the number of terms.</p>
       <details><summary>Derivation</summary><div class="notes"><p>Subtract \(rS_n\) from \(S_n=a+ar+\cdots+ar^{n-1}\). The middle terms cancel, leaving \((1-r)S_n=a(1-r^n)\).</p></div></details>
     </article>
     <article class="formula-card" id="geometric-infinite-sum" data-tags="geometric infinite sum convergence">
       <div class="card-title"><h3>Infinite geometric series</h3><span class="kicker">Sequences</span></div>
       <div class="equation">\(S_\infty=\frac{a}{1-r}\quad\text{when }|r|&lt;1\)</div>
-      <p class="meaning"><strong>In words:</strong> When each term shrinks enough for the series to settle to a limit, the infinite sum has this value.</p>
+      <p class="meaning"><strong>Idea:</strong> When each term shrinks enough for the series to settle to a limit, the infinite sum has this value.</p>
       <p class="when"><strong>Condition:</strong> The series converges when \(|r|&lt;1\).</p>
     </article>
     <article class="formula-card" id="standard-sums" data-tags="sum natural numbers squares cubes series">
       <div class="card-title"><h3>Three standard sums</h3><span class="kicker">Sequences</span></div>
       <div class="equation">\(\displaystyle\sum_{k=1}^{n}k=\frac{n(n+1)}2,\quad \sum_{k=1}^{n}k^2=\frac{n(n+1)(2n+1)}6,\quad \sum_{k=1}^{n}k^3=\left(\frac{n(n+1)}2\right)^2\)</div>
-      <p class="meaning"><strong>In words:</strong> These give the sums of the first \(n\) positive integers, their squares and their cubes.</p>
+      <p class="meaning"><strong>Idea:</strong> These give the sums of the first \(n\) positive integers, their squares and their cubes.</p>
       <p class="when"><strong>Condition:</strong> \(n\) is a positive integer.</p>
     </article>
   </section>
 
   <section class="topic geometry" id="geometry">
     <h2>Geometry and shapes</h2>
-    <p>Diagrams show the usual dimension labels. Read every formula with its units and the stated angle convention.</p>
     <article class="formula-card" id="triangle-area" data-tags="triangle area base height">
       <div class="card-title"><h3>Triangle area</h3><span class="kicker">Plane shapes</span></div>
       <div class="equation">\(A=\frac12 bh\)</div>
-      <p class="meaning"><strong>In words:</strong> The area is half the product of a base and its perpendicular height.</p>
-      <p class="when"><strong>Use when:</strong> \(h\) is perpendicular to the chosen base \(b\).</p>
+      <p class="meaning"><strong>Idea:</strong> The area is half the product of a base and its perpendicular height.</p>
+      <p class="when"><strong>Use:</strong> \(h\) is perpendicular to the chosen base \(b\).</p>
       <figure class="diagram"><svg viewBox="0 0 180 100" role="img" aria-label="Triangle with base b and perpendicular height h"><path d="M24 82 L153 82 L108 18 Z" fill="#e9f4ed" stroke="#27804e" stroke-width="2"/><path d="M108 18 L108 82 L116 82 L116 74" fill="none" stroke="#334155" stroke-width="1.5"/><text x="84" y="98" font-size="13">b</text><text x="116" y="55" font-size="13">h</text></svg><figcaption>Base \(b\); perpendicular height \(h\)</figcaption></figure>
     </article>
     <article class="formula-card" id="heron" data-tags="Heron triangle area three sides semiperimeter">
       <div class="card-title"><h3>Heron's formula</h3><span class="kicker">Plane shapes</span></div>
       <div class="equation">\(A=\sqrt{s(s-a)(s-b)(s-c)},\qquad s=\frac{a+b+c}{2}\)</div>
-      <p class="meaning"><strong>In words:</strong> The area can be found from the three side lengths alone.</p>
+      <p class="meaning"><strong>Idea:</strong> The area can be found from the three side lengths alone.</p>
       <p class="when"><strong>Conditions:</strong> \(a,b,c\) are the side lengths of a valid triangle; \(s\) is its semiperimeter.</p>
       <details><summary>Example</summary><div class="notes"><p>A \(3\)-\(4\)-\(5\) triangle has \(s=6\), so \(A=\sqrt{6(3)(2)(1)}=6\).</p></div></details>
     </article>
     <article class="formula-card" id="circle" data-tags="circle circumference area radius diameter">
       <div class="card-title"><h3>Circle circumference and area</h3><span class="kicker">Curved shapes</span></div>
       <div class="equation">\(C=2\pi r=\pi d,\qquad A=\pi r^2\)</div>
-      <p class="meaning"><strong>In words:</strong> Circumference is pi times the diameter; area is pi times the radius squared.</p>
+      <p class="meaning"><strong>Idea:</strong> Circumference is pi times the diameter; area is pi times the radius squared.</p>
       <p class="when"><strong>Notation:</strong> \(r\) is radius and \(d=2r\) is diameter.</p>
       <figure class="diagram"><svg viewBox="0 0 160 110" role="img" aria-label="Circle showing radius r and diameter d"><circle cx="78" cy="54" r="39" fill="#edf5ef" stroke="#27804e" stroke-width="2"/><line x1="39" y1="54" x2="117" y2="54" stroke="#334155" stroke-width="1.5"/><line x1="78" y1="54" x2="106" y2="26" stroke="#c13c4b" stroke-width="2"/><text x="72" y="49" font-size="12">d</text><text x="95" y="35" font-size="12">r</text></svg><figcaption>Radius \(r\); diameter \(d=2r\)</figcaption></figure>
     </article>
     <article class="formula-card" id="sector" data-tags="sector arc length area radians degrees circle">
       <div class="card-title"><h3>Arc length and sector area</h3><span class="kicker">Curved shapes</span></div>
       <div class="equation">\(\ell=r\theta,\quad A=\frac12r^2\theta\quad(\theta\text{ in radians})\)</div>
-      <p class="meaning"><strong>In words:</strong> For a central angle in radians, multiply the radius by the angle for arc length; sector area is half the radius squared times the angle.</p>
+      <p class="meaning"><strong>Idea:</strong> For a central angle in radians, multiply the radius by the angle for arc length; sector area is half the radius squared times the angle.</p>
       <p class="when"><strong>Degrees version:</strong> \(\ell=\frac{\theta}{360^\circ}2\pi r,\quad A=\frac{\theta}{360^\circ}\pi r^2\).</p>
       <figure class="diagram"><svg viewBox="0 0 160 120" role="img" aria-label="Circular sector with radius r and central angle theta"><path d="M42 94 L42 31 A63 63 0 0 1 102 77 Z" fill="#e9f4ed" stroke="#27804e" stroke-width="2"/><line x1="42" y1="94" x2="42" y2="31" stroke="#334155"/><line x1="42" y1="94" x2="102" y2="77" stroke="#334155"/><text x="48" y="62" font-size="12">r</text><text x="54" y="88" font-size="12">θ</text></svg><figcaption>Central angle \(\theta\), radius \(r\)</figcaption></figure>
     </article>
     <article class="formula-card" id="circle-segment" data-tags="circular segment area chord sector sine">
       <div class="card-title"><h3>Minor circular segment</h3><span class="kicker">Curved shapes</span></div>
       <div class="equation">\(A_{\text{segment}}=\frac12r^2(\theta-\sin\theta)\quad(\theta\text{ in radians})\)</div>
-      <p class="meaning"><strong>In words:</strong> Subtract the triangle formed by the two radii and chord from the sector area.</p>
+      <p class="meaning"><strong>Idea:</strong> Subtract the triangle formed by the two radii and chord from the sector area.</p>
       <p class="when"><strong>Condition:</strong> This expression gives the minor segment for central angle \(0\leq\theta\leq\pi\).</p>
       <details><summary>Degrees input</summary><div class="notes"><p>Convert degrees to radians first: \(\theta_{\rm rad}=\theta_{\rm deg}\pi/180\).</p></div></details>
     </article>
     <article class="formula-card" id="annulus" data-tags="annulus ring area two circles">
       <div class="card-title"><h3>Annulus (ring) area</h3><span class="kicker">Curved shapes</span></div>
       <div class="equation">\(A=\pi(R^2-r^2)\)</div>
-      <p class="meaning"><strong>In words:</strong> Subtract the area of the inner circle from the area of the outer circle.</p>
+      <p class="meaning"><strong>Idea:</strong> Subtract the area of the inner circle from the area of the outer circle.</p>
       <p class="when"><strong>Notation:</strong> \(R\) is the outer radius and \(r\) is the inner radius, with \(R&gt;r\).</p>
     </article>
     <article class="formula-card" id="trapezium" data-tags="trapezium trapezoid area parallel sides">
       <div class="card-title"><h3>Trapezium area</h3><span class="kicker">Plane shapes</span></div>
       <div class="equation">\(A=\frac12(a+b)h\)</div>
-      <p class="meaning"><strong>In words:</strong> Multiply the perpendicular height by the average of the two parallel sides.</p>
+      <p class="meaning"><strong>Idea:</strong> Multiply the perpendicular height by the average of the two parallel sides.</p>
       <p class="when"><strong>Notation:</strong> \(a\) and \(b\) are the parallel side lengths; \(h\) is the perpendicular distance between them.</p>
       <figure class="diagram"><svg viewBox="0 0 180 105" role="img" aria-label="Trapezium with parallel sides a and b and height h"><path d="M28 82 L152 82 L121 25 L58 25 Z" fill="#e9f4ed" stroke="#27804e" stroke-width="2"/><line x1="58" y1="25" x2="58" y2="82" stroke="#334155" stroke-dasharray="4 3"/><text x="85" y="98" font-size="13">a</text><text x="83" y="21" font-size="13">b</text><text x="43" y="57" font-size="13">h</text></svg><figcaption>Parallel sides \(a,b\); height \(h\)</figcaption></figure>
     </article>
     <article class="formula-card" id="rhombus-kite" data-tags="rhombus kite area diagonals">
       <div class="card-title"><h3>Rhombus or kite area</h3><span class="kicker">Plane shapes</span></div>
       <div class="equation">\(A=\frac12d_1d_2\)</div>
-      <p class="meaning"><strong>In words:</strong> Multiply the lengths of the diagonals and halve the result.</p>
+      <p class="meaning"><strong>Idea:</strong> Multiply the lengths of the diagonals and halve the result.</p>
       <p class="when"><strong>Notation:</strong> \(d_1,d_2\) are the diagonal lengths.</p>
       <figure class="diagram"><svg viewBox="0 0 160 120" role="img" aria-label="Kite shape with perpendicular diagonals d1 and d2"><path d="M80 14 L132 59 L80 105 L28 59 Z" fill="#e9f4ed" stroke="#27804e" stroke-width="2"/><line x1="28" y1="59" x2="132" y2="59" stroke="#334155" stroke-dasharray="4 3"/><line x1="80" y1="14" x2="80" y2="105" stroke="#334155" stroke-dasharray="4 3"/><text x="51" y="54" font-size="12">d₁</text><text x="84" y="36" font-size="12">d₂</text></svg><figcaption>Diagonals \(d_1\) and \(d_2\)</figcaption></figure>
     </article>
     <article class="formula-card" id="regular-polygon" data-tags="regular polygon perimeter apothem area n sides">
       <div class="card-title"><h3>Regular polygon area</h3><span class="kicker">Plane shapes</span></div>
       <div class="equation">\(A=\frac12(\text{perimeter})(\text{apothem})=\frac12Pa\)</div>
-      <p class="meaning"><strong>In words:</strong> Half the perimeter times the perpendicular distance from the centre to a side.</p>
+      <p class="meaning"><strong>Idea:</strong> Half the perimeter times the perpendicular distance from the centre to a side.</p>
       <p class="when"><strong>Conditions:</strong> The polygon is regular; \(a\) is its apothem.</p>
     </article>
     <article class="formula-card" id="ellipse" data-tags="ellipse oval area perimeter approximation Ramanujan">
       <div class="card-title"><h3>Ellipse area and perimeter approximation</h3><span class="kicker">Curved shapes</span></div>
       <div class="equation">\(A=\pi ab,\qquad C\approx\pi\!\left[3(a+b)-\sqrt{(3a+b)(a+3b)}\right]\)</div>
-      <p class="meaning"><strong>In words:</strong> The area uses the semi-axes \(a,b\); the displayed perimeter is Ramanujan's useful approximation.</p>
+      <p class="meaning"><strong>Idea:</strong> The area uses the semi-axes \(a,b\); the displayed perimeter is Ramanujan's useful approximation.</p>
       <p class="when"><strong>Notation:</strong> \(a,b\) are the semi-major and semi-minor axes. An ellipse's exact perimeter has no elementary formula.</p>
       <figure class="diagram"><svg viewBox="0 0 180 105" role="img" aria-label="Ellipse with semi-axes a and b"><ellipse cx="88" cy="52" rx="70" ry="35" fill="#e9f4ed" stroke="#27804e" stroke-width="2"/><line x1="88" y1="52" x2="158" y2="52" stroke="#334155"/><line x1="88" y1="52" x2="88" y2="17" stroke="#c13c4b"/><text x="120" y="48" font-size="13">a</text><text x="92" y="31" font-size="13">b</text></svg><figcaption>Semi-axes \(a\) and \(b\)</figcaption></figure>
     </article>
     <article class="formula-card" id="prism-cylinder" data-tags="prism cylinder volume surface area">
       <div class="card-title"><h3>Prism and cylinder volume</h3><span class="kicker">Solids</span></div>
       <div class="equation">\(V=(\text{area of cross-section})\ell,\qquad V_{\rm cylinder}=\pi r^2h\)</div>
-      <p class="meaning"><strong>In words:</strong> Multiply the constant cross-sectional area by the length or height of the solid.</p>
+      <p class="meaning"><strong>Idea:</strong> Multiply the constant cross-sectional area by the length or height of the solid.</p>
       <p class="when"><strong>Notation:</strong> For a cylinder, \(r\) is the circular radius and \(h\) is its height.</p>
     </article>
     <article class="formula-card" id="cone" data-tags="cone volume curved surface total surface slant height">
       <div class="card-title"><h3>Cone volume and surface area</h3><span class="kicker">Solids</span></div>
       <div class="equation">\(V=\frac13\pi r^2h,\qquad A_{\rm curved}=\pi r\ell,\qquad A_{\rm total}=\pi r(\ell+r)\)</div>
-      <p class="meaning"><strong>In words:</strong> A cone's volume is one third of the matching cylinder's; its curved area uses slant height \(\ell\).</p>
+      <p class="meaning"><strong>Idea:</strong> A cone's volume is one third of the matching cylinder's; its curved area uses slant height \(\ell\).</p>
       <p class="when"><strong>Notation:</strong> \(r\) is base radius, \(h\) is perpendicular height and \(\ell=\sqrt{r^2+h^2}\).</p>
       <figure class="diagram"><svg viewBox="0 0 160 120" role="img" aria-label="Cone showing radius r, height h and slant height l"><path d="M80 14 L30 100 Q80 115 130 100 Z" fill="#e9f4ed" stroke="#27804e" stroke-width="2"/><line x1="80" y1="14" x2="80" y2="101" stroke="#334155" stroke-dasharray="4 3"/><line x1="80" y1="101" x2="130" y2="101" stroke="#c13c4b"/><text x="84" y="58" font-size="12">h</text><text x="99" y="98" font-size="12">r</text><text x="104" y="54" font-size="12">ℓ</text></svg><figcaption>Radius \(r\), height \(h\), slant height \(\ell\)</figcaption></figure>
     </article>
     <article class="formula-card" id="sphere" data-tags="sphere volume surface area">
       <div class="card-title"><h3>Sphere volume and surface area</h3><span class="kicker">Solids</span></div>
       <div class="equation">\(V=\frac43\pi r^3,\qquad A=4\pi r^2\)</div>
-      <p class="meaning"><strong>In words:</strong> The volume grows with the cube of the radius; the surface area grows with its square.</p>
+      <p class="meaning"><strong>Idea:</strong> The volume grows with the cube of the radius; the surface area grows with its square.</p>
       <p class="when"><strong>Notation:</strong> \(r\) is the sphere's radius.</p>
     </article>
     <article class="formula-card" id="frustum" data-tags="frustum cone truncated cone volume slant">
       <div class="card-title"><h3>Cone frustum volume</h3><span class="kicker">Solids</span></div>
       <div class="equation">\(V=\frac{\pi h}{3}(R^2+Rr+r^2)\)</div>
-      <p class="meaning"><strong>In words:</strong> The formula gives the volume left when the top is cut off a cone parallel to its base.</p>
+      <p class="meaning"><strong>Idea:</strong> The formula gives the volume left when the top is cut off a cone parallel to its base.</p>
       <p class="when"><strong>Notation:</strong> \(R,r\) are the larger and smaller circular radii; \(h\) is the perpendicular height.</p>
       <figure class="diagram"><svg viewBox="0 0 170 120" role="img" aria-label="Cone frustum with lower radius R, upper radius r and vertical height h"><path d="M53 26 L24 102 Q85 115 146 102 L117 26 Z" fill="#e9f4ed" stroke="#27804e" stroke-width="2"/><line x1="85" y1="26" x2="85" y2="105" stroke="#334155" stroke-dasharray="4 3"/><line x1="53" y1="26" x2="117" y2="26" stroke="#c13c4b"/><line x1="24" y1="102" x2="146" y2="102" stroke="#c13c4b"/><text x="86" y="20" font-size="12">r</text><text x="86" y="117" font-size="12">R</text><text x="90" y="70" font-size="12">h</text></svg><figcaption>Two radii \(R,r\); perpendicular height \(h\)</figcaption></figure>
     </article>
     <article class="formula-card" id="torus" data-tags="torus doughnut volume surface area major minor radius">
       <div class="card-title"><h3>Torus (ring-shaped solid)</h3><span class="kicker">Solids</span></div>
       <div class="equation">\(V=2\pi^2Rr^2,\qquad A=4\pi^2Rr\)</div>
-      <p class="meaning"><strong>In words:</strong> The volume and surface area depend on the large centre-line radius \(R\) and the tube radius \(r\).</p>
+      <p class="meaning"><strong>Idea:</strong> The volume and surface area depend on the large centre-line radius \(R\) and the tube radius \(r\).</p>
       <p class="when"><strong>Condition:</strong> This is a ring torus with \(R&gt;r&gt;0\).</p>
       <figure class="diagram"><svg viewBox="0 0 180 110" role="img" aria-label="Ring torus with major radius R and tube radius r"><ellipse cx="90" cy="56" rx="67" ry="35" fill="none" stroke="#27804e" stroke-width="18"/><ellipse cx="90" cy="56" rx="67" ry="35" fill="none" stroke="#356c4a" stroke-width="1"/><circle cx="90" cy="56" r="4" fill="#334155"/><line x1="90" y1="56" x2="157" y2="56" stroke="#334155"/><line x1="142" y1="38" x2="151" y2="46" stroke="#c13c4b" stroke-width="2"/><text x="116" y="52" font-size="12">R</text><text x="146" y="35" font-size="12">r</text></svg><figcaption>Major radius \(R\); tube radius \(r\)</figcaption></figure>
     </article>
     <article class="formula-card" id="spherical-cap" data-tags="spherical cap volume curved area sphere">
       <div class="card-title"><h3>Spherical cap</h3><span class="kicker">Solids</span></div>
       <div class="equation">\(V=\frac{\pi h^2}{3}(3R-h),\qquad A_{\rm curved}=2\pi Rh\)</div>
-      <p class="meaning"><strong>In words:</strong> These give the volume and curved area of a cap cut from a sphere by a plane.</p>
+      <p class="meaning"><strong>Idea:</strong> These give the volume and curved area of a cap cut from a sphere by a plane.</p>
       <p class="when"><strong>Notation:</strong> \(R\) is the sphere radius and \(h\) is the cap height measured perpendicular to its circular base.</p>
     </article>
   </section>
 
   <section class="topic geometry" id="trigonometry">
     <h2>Trigonometry and coordinates</h2>
-    <p>Trigonometric formulae may use degrees or radians; check the stated convention before substituting.</p>
     <article class="formula-card" id="pythagoras" data-tags="Pythagoras right triangle hypotenuse">
       <div class="card-title"><h3>Pythagoras' theorem</h3><span class="kicker">Trigonometry</span></div>
       <div class="equation">\(a^2+b^2=c^2\)</div>
-      <p class="meaning"><strong>In words:</strong> In a right-angled triangle, the square of the hypotenuse equals the sum of the squares of the other two sides.</p>
+      <p class="meaning"><strong>Idea:</strong> In a right-angled triangle, the square of the hypotenuse equals the sum of the squares of the other two sides.</p>
       <p class="when"><strong>Condition:</strong> \(c\) is the hypotenuse, opposite the right angle.</p>
     </article>
     <article class="formula-card" id="sine-rule" data-tags="sine rule triangle side angle">
       <div class="card-title"><h3>Sine rule</h3><span class="kicker">Trigonometry</span></div>
       <div class="equation">\(\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}\)</div>
-      <p class="meaning"><strong>In words:</strong> In any triangle, each side divided by the sine of its opposite angle gives the same ratio.</p>
-      <p class="when"><strong>Use when:</strong> You know an opposite side-angle pair and need another side or angle.</p>
+      <p class="meaning"><strong>Idea:</strong> In any triangle, each side divided by the sine of its opposite angle gives the same ratio.</p>
+      <p class="when"><strong>Use:</strong> You know an opposite side-angle pair and need another side or angle.</p>
     </article>
     <article class="formula-card" id="cosine-rule" data-tags="cosine rule triangle side angle">
       <div class="card-title"><h3>Cosine rule</h3><span class="kicker">Trigonometry</span></div>
       <div class="equation">\(c^2=a^2+b^2-2ab\cos C\)</div>
-      <p class="meaning"><strong>In words:</strong> This generalises Pythagoras to a triangle whose included angle is not necessarily a right angle.</p>
-      <p class="when"><strong>Use when:</strong> You know two sides and their included angle, or all three sides.</p>
+      <p class="meaning"><strong>Idea:</strong> This generalises Pythagoras to a triangle whose included angle is not necessarily a right angle.</p>
+      <p class="when"><strong>Use:</strong> You know two sides and their included angle, or all three sides.</p>
       <details><summary>Find the angle</summary><div class="notes"><p>\(\displaystyle \cos C=\frac{a^2+b^2-c^2}{2ab}\).</p></div></details>
     </article>
     <article class="formula-card" id="triangle-sine-area" data-tags="triangle area sine included angle">
       <div class="card-title"><h3>Triangle area using sine</h3><span class="kicker">Trigonometry</span></div>
       <div class="equation">\(A=\frac12ab\sin C\)</div>
-      <p class="meaning"><strong>In words:</strong> Multiply two sides that meet at angle \(C\), take the sine of that angle, then halve.</p>
+      <p class="meaning"><strong>Idea:</strong> Multiply two sides that meet at angle \(C\), take the sine of that angle, then halve.</p>
       <p class="when"><strong>Condition:</strong> \(C\) is the included angle between sides \(a\) and \(b\).</p>
     </article>
     <article class="formula-card" id="trig-identities" data-tags="trigonometric identities sine cosine tangent">
       <div class="card-title"><h3>Core trigonometric identities</h3><span class="kicker">Trigonometry</span></div>
       <div class="equation">\(\sin^2\theta+\cos^2\theta=1,\qquad \tan\theta=\frac{\sin\theta}{\cos\theta}\)</div>
-      <p class="meaning"><strong>In words:</strong> Sine and cosine satisfy a unit-circle identity; tangent is sine divided by cosine.</p>
+      <p class="meaning"><strong>Idea:</strong> Sine and cosine satisfy a unit-circle identity; tangent is sine divided by cosine.</p>
       <p class="when"><strong>Condition:</strong> The tangent ratio requires \(\cos\theta\ne0\).</p>
       <details><summary>Related identity</summary><div class="notes"><p>\(1+\tan^2\theta=\sec^2\theta\) wherever these expressions are defined.</p></div></details>
     </article>
-    <article class="formula-card" id="exact-trig-values" data-tags="exact values sine cosine 30 45 60 special angles">
-      <div class="card-title"><h3>Exact values for common angles</h3><span class="kicker">Trigonometry</span></div>
-      <div class="equation">\(\begin{array}{c|ccc}\theta&30^\circ&45^\circ&60^\circ\\\hline\sin\theta&\frac12&\frac{\sqrt2}{2}&\frac{\sqrt3}{2}\\\cos\theta&\frac{\sqrt3}{2}&\frac{\sqrt2}{2}&\frac12\\\tan\theta&\frac{\sqrt3}{3}&1&\sqrt3\end{array}\)</div>
-      <p class="meaning"><strong>In words:</strong> These exact ratios are useful for special-angle calculations without a calculator.</p>
-      <p class="when"><strong>Angle mode:</strong> The table is in degrees.</p>
-    </article>
+    <article class="formula-card" id="sin-30" data-tags="exact sine 30 degrees special angle"><div class="card-title"><h3>Sine of 30°</h3><span class="kicker">Exact value</span></div><div class="equation">\(\sin 30^\circ=\frac12\)</div><p class="meaning"><strong>Idea:</strong> One half.</p></article>
+    <article class="formula-card" id="sin-45" data-tags="exact sine 45 degrees special angle"><div class="card-title"><h3>Sine of 45°</h3><span class="kicker">Exact value</span></div><div class="equation">\(\sin 45^\circ=\frac{\sqrt2}{2}\)</div><p class="meaning"><strong>Idea:</strong> Root two over two.</p></article>
+    <article class="formula-card" id="sin-60" data-tags="exact sine 60 degrees special angle"><div class="card-title"><h3>Sine of 60°</h3><span class="kicker">Exact value</span></div><div class="equation">\(\sin 60^\circ=\frac{\sqrt3}{2}\)</div><p class="meaning"><strong>Idea:</strong> Root three over two.</p></article>
+    <article class="formula-card" id="cos-30" data-tags="exact cosine 30 degrees special angle"><div class="card-title"><h3>Cosine of 30°</h3><span class="kicker">Exact value</span></div><div class="equation">\(\cos 30^\circ=\frac{\sqrt3}{2}\)</div><p class="meaning"><strong>Idea:</strong> Root three over two.</p></article>
+    <article class="formula-card" id="cos-45" data-tags="exact cosine 45 degrees special angle"><div class="card-title"><h3>Cosine of 45°</h3><span class="kicker">Exact value</span></div><div class="equation">\(\cos 45^\circ=\frac{\sqrt2}{2}\)</div><p class="meaning"><strong>Idea:</strong> Root two over two.</p></article>
+    <article class="formula-card" id="cos-60" data-tags="exact cosine 60 degrees special angle"><div class="card-title"><h3>Cosine of 60°</h3><span class="kicker">Exact value</span></div><div class="equation">\(\cos 60^\circ=\frac12\)</div><p class="meaning"><strong>Idea:</strong> One half.</p></article>
+    <article class="formula-card" id="tan-30" data-tags="exact tangent 30 degrees special angle"><div class="card-title"><h3>Tangent of 30°</h3><span class="kicker">Exact value</span></div><div class="equation">\(\tan 30^\circ=\frac{\sqrt3}{3}\)</div><p class="meaning"><strong>Idea:</strong> Root three over three.</p></article>
+    <article class="formula-card" id="tan-45" data-tags="exact tangent 45 degrees special angle"><div class="card-title"><h3>Tangent of 45°</h3><span class="kicker">Exact value</span></div><div class="equation">\(\tan 45^\circ=1\)</div><p class="meaning"><strong>Idea:</strong> One.</p></article>
+    <article class="formula-card" id="tan-60" data-tags="exact tangent 60 degrees special angle"><div class="card-title"><h3>Tangent of 60°</h3><span class="kicker">Exact value</span></div><div class="equation">\(\tan 60^\circ=\sqrt3\)</div><p class="meaning"><strong>Idea:</strong> Root three.</p></article>
     <article class="formula-card" id="coordinate-formulae" data-tags="coordinate geometry gradient slope distance midpoint">
       <div class="card-title"><h3>Gradient, distance and midpoint</h3><span class="kicker">Coordinates</span></div>
       <div class="equation">\(m=\frac{y_2-y_1}{x_2-x_1},\quad d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2},\quad M=\left(\frac{x_1+x_2}{2},\frac{y_1+y_2}{2}\right)\)</div>
-      <p class="meaning"><strong>In words:</strong> Gradient is vertical change over horizontal change; distance uses Pythagoras; the midpoint averages each coordinate.</p>
+      <p class="meaning"><strong>Idea:</strong> Gradient is vertical change over horizontal change; distance uses Pythagoras; the midpoint averages each coordinate.</p>
       <p class="when"><strong>Condition:</strong> The gradient formula needs \(x_2\ne x_1\); a vertical line has undefined gradient.</p>
     </article>
     <article class="formula-card" id="line-circle" data-tags="straight line equation point slope circle coordinate">
       <div class="card-title"><h3>Line and circle equations</h3><span class="kicker">Coordinates</span></div>
       <div class="equation">\(y-y_1=m(x-x_1),\qquad (x-h)^2+(y-k)^2=r^2\)</div>
-      <p class="meaning"><strong>In words:</strong> The first equation describes a line through \((x_1,y_1)\) with gradient \(m\); the second describes a circle.</p>
+      <p class="meaning"><strong>Idea:</strong> The first equation describes a line through \((x_1,y_1)\) with gradient \(m\); the second describes a circle.</p>
       <p class="when"><strong>Circle notation:</strong> Centre \((h,k)\), radius \(r\).</p>
     </article>
   </section>
 
   <section class="topic" id="calculus">
     <h2>Calculus and area</h2>
-    <p>Differentiation gives rates of change and slopes; integration accumulates signed area. Approximation rules are useful when ordinates are known.</p>
     <article class="formula-card" id="power-rule" data-tags="derivative differentiation power rule">
       <div class="card-title"><h3>Power rule for differentiation</h3><span class="kicker">Calculus</span></div>
       <div class="equation">\(\frac{d}{dx}(x^n)=nx^{n-1}\)</div>
-      <p class="meaning"><strong>In words:</strong> Bring the power down as a multiplier, then reduce the power by one.</p>
+      <p class="meaning"><strong>Idea:</strong> Bring the power down as a multiplier, then reduce the power by one.</p>
       <p class="when"><strong>Conditions:</strong> For integer powers this is the standard polynomial rule; broader real powers are used where the function is defined and differentiable.</p>
       <details><summary>Example</summary><div class="notes"><p>\(\frac{d}{dx}(3x^4-2x^2+7)=12x^3-4x\).</p></div></details>
     </article>
     <article class="formula-card" id="product-chain" data-tags="product rule chain rule derivative">
       <div class="card-title"><h3>Product rule and chain rule</h3><span class="kicker">Calculus</span></div>
       <div class="equation">\((uv)'=u'v+uv',\qquad \frac{d}{dx}f(g(x))=f'(g(x))g'(x)\)</div>
-      <p class="meaning"><strong>In words:</strong> For a product, differentiate one factor at a time and add; for a composite function, differentiate the outside then multiply by the inside derivative.</p>
-      <p class="when"><strong>Use when:</strong> The expression is a product of functions or one function is nested inside another.</p>
+      <p class="meaning"><strong>Idea:</strong> For a product, differentiate one factor at a time and add; for a composite function, differentiate the outside then multiply by the inside derivative.</p>
+      <p class="when"><strong>Use:</strong> The expression is a product of functions or one function is nested inside another.</p>
     </article>
     <article class="formula-card" id="quotient-rule" data-tags="quotient rule derivative fraction">
       <div class="card-title"><h3>Quotient rule</h3><span class="kicker">Calculus</span></div>
       <div class="equation">\(\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}\)</div>
-      <p class="meaning"><strong>In words:</strong> Differentiate the top times the bottom, subtract the top times the derivative of the bottom, then divide by the bottom squared.</p>
+      <p class="meaning"><strong>Idea:</strong> Differentiate the top times the bottom, subtract the top times the derivative of the bottom, then divide by the bottom squared.</p>
       <p class="when"><strong>Condition:</strong> \(v\ne0\).</p>
     </article>
     <article class="formula-card" id="exp-log-derivatives" data-tags="derivative exponential natural logarithm">
       <div class="card-title"><h3>Exponential and logarithmic derivatives</h3><span class="kicker">Calculus</span></div>
       <div class="equation">\(\frac{d}{dx}e^x=e^x,\qquad \frac{d}{dx}\ln x=\frac1x\quad(x&gt;0)\)</div>
-      <p class="meaning"><strong>In words:</strong> The natural exponential is its own derivative; the natural logarithm has derivative one over its input.</p>
+      <p class="meaning"><strong>Idea:</strong> The natural exponential is its own derivative; the natural logarithm has derivative one over its input.</p>
       <p class="when"><strong>Condition:</strong> The real logarithm requires \(x&gt;0\).</p>
     </article>
     <article class="formula-card" id="integral-rules" data-tags="integral antiderivative power rule fundamental theorem calculus">
       <div class="card-title"><h3>Basic integration rules</h3><span class="kicker">Calculus</span></div>
       <div class="equation">\(\int x^n\,dx=\frac{x^{n+1}}{n+1}+C\quad(n\ne-1),\qquad \int_a^b f(x)\,dx=F(b)-F(a)\)</div>
-      <p class="meaning"><strong>In words:</strong> Increase the power by one and divide by the new power; for a definite integral, subtract the antiderivative values at the endpoints.</p>
+      <p class="meaning"><strong>Idea:</strong> Increase the power by one and divide by the new power; for a definite integral, subtract the antiderivative values at the endpoints.</p>
       <p class="when"><strong>Notation:</strong> \(F'=f\); \(C\) is an arbitrary constant for an indefinite integral.</p>
       <details><summary>Special case</summary><div class="notes"><p>\(\int\frac1x\,dx=\ln|x|+C\).</p></div></details>
     </article>
     <article class="formula-card" id="trapezoidal-rule" data-tags="trapezoidal rule numerical integration area approximation">
       <div class="card-title"><h3>Composite trapezoidal rule</h3><span class="kicker">Approximation</span></div>
       <div class="equation">\(\displaystyle\int_a^b f(x)\,dx\approx\frac h2\left[y_0+2(y_1+\cdots+y_{n-1})+y_n\right]\)</div>
-      <p class="meaning"><strong>In words:</strong> Approximate each section of the curve by a trapezium; interior ordinates are counted twice.</p>
+      <p class="meaning"><strong>Idea:</strong> Approximate each section of the curve by a trapezium; interior ordinates are counted twice.</p>
       <p class="when"><strong>Conditions:</strong> \(n\) equal subintervals of width \(h=(b-a)/n\), with \(y_i=f(a+ih)\).</p>
       <p class="ref"><a href="../ft/#page=12">Official FT reference: page 12</a></p>
     </article>
     <article class="formula-card" id="simpsons-rule" data-tags="Simpson rule numerical integration area approximation">
       <div class="card-title"><h3>Composite Simpson's rule</h3><span class="kicker">Approximation</span></div>
       <div class="equation">\(\displaystyle\int_a^b f(x)\,dx\approx\frac h3\left[y_0+4y_1+2y_2+\cdots+4y_{n-1}+y_n\right]\)</div>
-      <p class="meaning"><strong>In words:</strong> Use alternating weights \(1,4,2,4,\ldots,2,4,1\) to approximate the integral.</p>
+      <p class="meaning"><strong>Idea:</strong> Use alternating weights \(1,4,2,4,\ldots,2,4,1\) to approximate the integral.</p>
       <p class="when"><strong>Conditions:</strong> Equal spacing and an even positive number \(n\) of subintervals.</p>
       <details><summary>Check</summary><div class="notes"><p>For \(f(x)=x^2\) on \([0,2]\), using \(n=2\) and \(h=1\) gives \(8/3\), the exact area.</p></div></details>
       <p class="ref"><a href="../ft/#page=12">Official FT reference: page 12</a></p>
@@ -514,66 +525,64 @@ body.high-contrast .guide,body.high-contrast .index a{background:#fff;border:1px
 
   <section class="topic statistics" id="statistics">
     <h2>Probability and statistics</h2>
-    <p>Check whether a formula describes a population, a sample or a particular probability model.</p>
     <article class="formula-card" id="conditional-probability" data-tags="conditional probability independent events">
       <div class="card-title"><h3>Conditional probability</h3><span class="kicker">Probability</span></div>
       <div class="equation">\(P(A\mid B)=\frac{P(A\cap B)}{P(B)}\quad(P(B)&gt;0)\)</div>
-      <p class="meaning"><strong>In words:</strong> Restrict attention to outcomes where \(B\) has happened, then find the proportion where \(A\) also happens.</p>
+      <p class="meaning"><strong>Idea:</strong> Restrict attention to outcomes where \(B\) has happened, then find the proportion where \(A\) also happens.</p>
       <p class="when"><strong>Condition:</strong> \(P(B)&gt;0\). If \(A\) and \(B\) are independent, \(P(A\mid B)=P(A)\).</p>
     </article>
     <article class="formula-card" id="counting" data-tags="permutations combinations factorial arrangements">
       <div class="card-title"><h3>Permutations and combinations</h3><span class="kicker">Counting</span></div>
       <div class="equation">\({}_nP_r=\frac{n!}{(n-r)!},\qquad \binom nr={}_nC_r=\frac{n!}{r!(n-r)!}\)</div>
-      <p class="meaning"><strong>In words:</strong> Permutations count ordered selections; combinations count selections where order does not matter.</p>
+      <p class="meaning"><strong>Idea:</strong> Permutations count ordered selections; combinations count selections where order does not matter.</p>
       <p class="when"><strong>Conditions:</strong> Select \(r\) distinct objects from \(n\), where \(0\leq r\leq n\).</p>
     </article>
     <article class="formula-card" id="binomial-probability" data-tags="binomial distribution probability exact k trials">
       <div class="card-title"><h3>Binomial probability</h3><span class="kicker">Probability</span></div>
       <div class="equation">\(P(X=k)=\binom nkp^k(1-p)^{n-k}\)</div>
-      <p class="meaning"><strong>In words:</strong> This gives the chance of exactly \(k\) successes in \(n\) independent trials, each with success probability \(p\).</p>
+      <p class="meaning"><strong>Idea:</strong> This gives the chance of exactly \(k\) successes in \(n\) independent trials, each with success probability \(p\).</p>
       <p class="when"><strong>Conditions:</strong> Fixed number of trials; two outcomes per trial; independent trials; constant success probability \(p\).</p>
       <details><summary>Expected value and variance</summary><div class="notes"><p>If \(X\sim\operatorname{Bin}(n,p)\), then \(E(X)=np\) and \(\operatorname{Var}(X)=np(1-p)\).</p></div></details>
     </article>
     <article class="formula-card" id="expected-value" data-tags="expected value mean discrete random variable">
       <div class="card-title"><h3>Expected value and variance of a discrete variable</h3><span class="kicker">Probability</span></div>
       <div class="equation">\(E(X)=\sum_xxP(X=x),\qquad \operatorname{Var}(X)=E(X^2)-[E(X)]^2\)</div>
-      <p class="meaning"><strong>In words:</strong> Expected value is the probability-weighted average; variance measures the average squared spread from that mean.</p>
+      <p class="meaning"><strong>Idea:</strong> Expected value is the probability-weighted average; variance measures the average squared spread from that mean.</p>
       <p class="when"><strong>Condition:</strong> The probabilities across all possible values sum to \(1\).</p>
     </article>
     <article class="formula-card" id="grouped-mean" data-tags="mean grouped data frequency average">
       <div class="card-title"><h3>Mean from a frequency table</h3><span class="kicker">Statistics</span></div>
       <div class="equation">\(\bar{x}=\frac{\sum f_ix_i}{\sum f_i}\)</div>
-      <p class="meaning"><strong>In words:</strong> Multiply each value or class midpoint by its frequency, add those products, then divide by the total frequency.</p>
+      <p class="meaning"><strong>Idea:</strong> Multiply each value or class midpoint by its frequency, add those products, then divide by the total frequency.</p>
       <p class="when"><strong>Notation:</strong> \(f_i\) is frequency; \(x_i\) is a value or, for grouped continuous data, a class midpoint.</p>
       <p class="ref">For grouped classes, the result is an estimate based on the midpoints.</p>
     </article>
     <article class="formula-card" id="standard-deviation" data-tags="variance standard deviation population sample">
       <div class="card-title"><h3>Variance and standard deviation</h3><span class="kicker">Statistics</span></div>
       <div class="equation">\(\sigma^2=\frac1N\sum_{i=1}^{N}(x_i-\mu)^2,\quad s^2=\frac1{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^2,\quad s=\sqrt{s^2}\)</div>
-      <p class="meaning"><strong>In words:</strong> Square each distance from the mean, average the squared distances, and take a square root for standard deviation.</p>
+      <p class="meaning"><strong>Idea:</strong> Square each distance from the mean, average the squared distances, and take a square root for standard deviation.</p>
       <p class="when"><strong>Choose correctly:</strong> Use \(\sigma^2\) for a full population; \(s^2\) with denominator \(n-1\) is the usual unbiased sample variance.</p>
     </article>
     <article class="formula-card" id="z-score" data-tags="z score standardise normal distribution">
       <div class="card-title"><h3>Standard score</h3><span class="kicker">Statistics</span></div>
       <div class="equation">\(z=\frac{x-\mu}{\sigma}\)</div>
-      <p class="meaning"><strong>In words:</strong> A \(z\)-score tells how many standard deviations \(x\) lies above or below the mean.</p>
+      <p class="meaning"><strong>Idea:</strong> A \(z\)-score tells how many standard deviations \(x\) lies above or below the mean.</p>
       <p class="when"><strong>Notation:</strong> \(\mu\) is the mean and \(\sigma&gt;0\) is the standard deviation.</p>
     </article>
   </section>
 
   <section class="topic" id="finance">
     <h2>Finance</h2>
-    <p>Rates and time periods must use matching units. Convert percentage rates to decimals before substituting.</p>
     <article class="formula-card" id="simple-interest" data-tags="simple interest principal rate time">
       <div class="card-title"><h3>Simple interest</h3><span class="kicker">Finance</span></div>
       <div class="equation">\(I=Prt,\qquad A=P(1+rt)\)</div>
-      <p class="meaning"><strong>In words:</strong> Interest is calculated on the original principal \(P\) only; add it to the principal for the total amount \(A\).</p>
+      <p class="meaning"><strong>Idea:</strong> Interest is calculated on the original principal \(P\) only; add it to the principal for the total amount \(A\).</p>
       <p class="when"><strong>Notation:</strong> \(r\) is the rate per time unit as a decimal; \(t\) is the number of those time units.</p>
     </article>
     <article class="formula-card" id="compound-interest" data-tags="compound interest present future value periodic rate">
       <div class="card-title"><h3>Compound interest</h3><span class="kicker">Finance</span></div>
       <div class="equation">\(A=P(1+i)^n,\qquad A=P\left(1+\frac rm\right)^{mt}\)</div>
-      <p class="meaning"><strong>In words:</strong> Interest is added to the balance each period, so later interest is earned on earlier interest too.</p>
+      <p class="meaning"><strong>Idea:</strong> Interest is added to the balance each period, so later interest is earned on earlier interest too.</p>
       <p class="when"><strong>Notation:</strong> First form uses rate \(i\) per period for \(n\) periods; second uses nominal annual rate \(r\), compounded \(m\) times per year for \(t\) years.</p>
     </article>
   </section>
@@ -591,6 +600,23 @@ body.high-contrast .guide,body.high-contrast .index a{background:#fff;border:1px
   const topics=Array.from(document.querySelectorAll(".topic"));
   const search=$("search");
   const result=$("results");
+  cards.forEach(card=>{
+    if(card.id)card.dataset.atomId=card.id;
+    const equation=card.querySelector(".equation");
+    if(!equation)return;
+    const raw=equation.textContent.trim();
+    if(!raw.startsWith("\\(")||!raw.endsWith("\\)"))return;
+    const tex=raw.slice(2,-2).trim();
+    const parts=tex.split(/,\s*\\(?:quad|qquad)\s*/g).map(part=>part.trim()).filter(Boolean);
+    equation.replaceChildren();
+    parts.forEach(part=>{
+      const row=document.createElement("div");
+      row.className="equation-atom";
+      if(part.length>115)row.classList.add("long");
+      row.textContent="\\("+part+"\\)";
+      equation.append(row);
+    });
+  });
   function filter(){
     const query=search.value.trim().toLocaleLowerCase();
     let shown=0;
@@ -601,20 +627,22 @@ body.high-contrast .guide,body.high-contrast .index a{background:#fff;border:1px
     });
     topics.forEach(topic=>{topic.hidden=!topic.querySelector("article.formula-card:not([hidden])");});
     $("no-matches").hidden=shown>0;
-    result.textContent=shown+" formula entr"+(shown===1?"y":"ies")+" shown.";
+    result.textContent=shown+" knowledge atom"+(shown===1?"":"s")+" shown.";
   }
   search.addEventListener("input",filter);
   document.querySelectorAll(".index a").forEach(link=>link.addEventListener("click",()=>{search.value="";filter();}));
-  const scale=$("text-size"),scaleValue=$("text-size-value");
-  scale.addEventListener("input",()=>{
-    document.documentElement.style.setProperty("--scale",scale.value);
-    scaleValue.value=Math.round(Number(scale.value)*100)+"%";
-    scaleValue.textContent=scaleValue.value;
-  });
+  let textScale=1;
+  function setTextScale(next){
+    textScale=Math.max(1,Math.min(1.4,Math.round(next*100)/100));
+    document.documentElement.style.setProperty("--scale",textScale);
+    $("text-size-value").textContent=Math.round(textScale*100)+"%";
+  }
+  $("smaller").addEventListener("click",()=>setTextScale(textScale-.1));
+  $("larger").addEventListener("click",()=>setTextScale(textScale+.1));
   $("spacing").addEventListener("click",event=>{
     const active=document.body.classList.toggle("more-space");
     event.currentTarget.setAttribute("aria-pressed",String(active));
-    event.currentTarget.textContent=active?"Standard line spacing":"More line spacing";
+    event.currentTarget.textContent=active?"Standard spacing":"More line spacing";
   });
   $("contrast").addEventListener("click",event=>{
     const active=document.body.classList.toggle("high-contrast");
@@ -638,33 +666,8 @@ body.high-contrast .guide,body.high-contrast .index a{background:#fff;border:1px
     $("full").textContent=document.fullscreenElement?"Exit full screen":"Full screen";
   });
   if(!document.fullscreenEnabled)$("full").disabled=true;
-  if("speechSynthesis" in window && "SpeechSynthesisUtterance" in window){
-    cards.forEach(card=>{
-      const button=document.createElement("button");
-      button.type="button";
-      button.className="listen";
-      button.textContent="Listen";
-      button.setAttribute("aria-label","Read aloud: "+card.querySelector("h3").textContent);
-      button.addEventListener("click",()=>{
-        window.speechSynthesis.cancel();
-        const summary=Array.from(card.querySelectorAll(".meaning,.when")).map(p=>p.innerText).join(". ");
-        const utterance=new SpeechSynthesisUtterance(card.querySelector("h3").textContent+". "+summary);
-        utterance.lang="en-IE";
-        window.speechSynthesis.speak(utterance);
-      });
-      const equation=card.querySelector(".equation");
-      if(equation){
-        const mathContent=document.createElement("span");
-        mathContent.className="math-content";
-        mathContent.setAttribute("role","math");
-        const meaning=card.querySelector(".meaning");
-        if(meaning)mathContent.setAttribute("aria-label",meaning.innerText);
-        while(equation.firstChild)mathContent.appendChild(equation.firstChild);
-        equation.append(mathContent,button);
-      }
-    });
-  }
-  window.addEventListener("beforeunload",()=>{if("speechSynthesis" in window)window.speechSynthesis.cancel();});
+  window.addEventListener("hashchange",()=>{if(location.hash){search.value="";filter();}});
+  result.textContent=cards.length+" knowledge atoms across "+topics.length+" topics.";
 })();
 </script>
 </body>
