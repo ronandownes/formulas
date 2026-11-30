@@ -654,10 +654,13 @@ body.high-contrast .guide,body.high-contrast .index a{background:#fff;border:1px
       });
       const equation=card.querySelector(".equation");
       if(equation){
-        equation.setAttribute("role","math");
+        const mathContent=document.createElement("span");
+        mathContent.className="math-content";
+        mathContent.setAttribute("role","math");
         const meaning=card.querySelector(".meaning");
-        if(meaning)equation.setAttribute("aria-label",meaning.innerText);
-        equation.append(button);
+        if(meaning)mathContent.setAttribute("aria-label",meaning.innerText);
+        while(equation.firstChild)mathContent.appendChild(equation.firstChild);
+        equation.append(mathContent,button);
       }
     });
   }
