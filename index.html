@@ -602,19 +602,19 @@ body.high-contrast .guide,body.high-contrast .index a{background:#fff;border:1px
   const result=$("results");
   cards.forEach(card=>{
     if(card.id)card.dataset.atomId=card.id;
-    const equation=card.querySelector(".equation");
-    if(!equation)return;
-    const raw=equation.textContent.trim();
-    if(!raw.startsWith("\\(")||!raw.endsWith("\\)"))return;
-    const tex=raw.slice(2,-2).trim();
-    const parts=tex.split(/,\s*\\(?:quad|qquad)\s*/g).map(part=>part.trim()).filter(Boolean);
-    equation.replaceChildren();
-    parts.forEach(part=>{
-      const row=document.createElement("div");
-      row.className="equation-atom";
-      if(part.length>115)row.classList.add("long");
-      row.textContent="\\("+part+"\\)";
-      equation.append(row);
+    card.querySelectorAll(".equation").forEach(equation=>{
+      const raw=equation.textContent.trim();
+      if(!raw.startsWith("\\(")||!raw.endsWith("\\)"))return;
+      const tex=raw.slice(2,-2).trim();
+      const parts=tex.split(/,\s*\\(?:quad|qquad)\s*/g).map(part=>part.trim()).filter(Boolean);
+      equation.replaceChildren();
+      parts.forEach(part=>{
+        const row=document.createElement("div");
+        row.className="equation-atom";
+        if(part.length>115)row.classList.add("long");
+        row.textContent="\\("+part+"\\)";
+        equation.append(row);
+      });
     });
   });
   function filter(){
